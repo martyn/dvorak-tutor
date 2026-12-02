@@ -1,5 +1,7 @@
 #!/bin/sh
+set -eu
 mkdir -p public
-coffee -o public *.coffee
-jade -O public *.jade
-stylus -o public *.styl
+coffee --compile --bare --output public tutor.coffee
+jade --out public learn-dvorak.jade
+stylus --out public tutor.styl
+cp dark_mosaic.png public/
